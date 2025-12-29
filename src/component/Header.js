@@ -6,10 +6,10 @@ import {useContext } from "react";
 import Data from "../context/Data.jsx";
 import { useAuthState } from 'react-firebase-hooks/auth';
 import {auth} from "../firebase/Config.js"
+import { signOut } from "firebase/auth";
 export default function Header() {
   const [user, loading, error] = useAuthState(auth);
   const {theme, changeTheme} = useContext(Data);
-
   return (
     <div>
       <header className="header">
@@ -25,21 +25,21 @@ export default function Header() {
     {theme === "light"? <FaMoon /> :  <FaRegSun />}
         </button>
         <ul className="flex">
-          <li className="main-list">
+          {user && <li className="main-list">
             <NavLink className="main-link" to="/Basics">
               Basics
             </NavLink>
-          </li>
-          <li className="main-list">
+          </li>}
+        {user &&   <li className="main-list">
             <NavLink className="main-link" to="/Frameworks">
               Frameworks
             </NavLink>
-          </li>
-          <li className="main-list">
+          </li>}
+        {user &&   <li className="main-list">
             <NavLink className="main-link" to="/Tips">
               Tips
             </NavLink>
-          </li>
+          </li>}
         {!user &&  <li className="main-list">
             <NavLink className="main-link" to="/Signin">
               Sign in
@@ -48,6 +48,19 @@ export default function Header() {
           {!user && <li className="main-list">
             <NavLink className="main-link" to="/Signup">
               Sign up
+            </NavLink>
+          </li>}
+            {user && <li onClick={() => {
+              signOut(auth).then(() => {
+  console.log("sucess sign out")
+}).catch((error) => {
+    console.log("fail sign out")
+});
+            }
+            }
+             className="main-list">
+            <NavLink className="main-link">
+              Sign out
             </NavLink>
           </li>}
         </ul>

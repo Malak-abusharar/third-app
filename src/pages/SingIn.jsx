@@ -41,7 +41,19 @@ export default function SingIn() {
     const errorCode = error.code;
     const errorMessage = error.message;
     setErrorr(true)
-    setMassegeError(errorCode)
+    switch (errorCode) {
+case "auth/invalid-email":
+    setMassegeError("Wrong Email")
+    break;
+    case "auth/invalid-credential":
+    setMassegeError("Wrong Paasword")
+    break;
+      case "auth/too-many-requests":
+    setMassegeError("try later..........")
+    break;
+    default:
+    setMassegeError("Wrong")
+    }
     console.log("errorCode")
   });
           }

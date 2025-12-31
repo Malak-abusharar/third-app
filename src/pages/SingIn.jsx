@@ -10,6 +10,8 @@ export default function SingIn() {
   let navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [errorr, setErrorr] = useState(false);
+    const [massegeError, setMassegeError] = useState("");
   return (
     <div>
       <Helmet>
@@ -38,6 +40,8 @@ export default function SingIn() {
   .catch((error) => {
     const errorCode = error.code;
     const errorMessage = error.message;
+    setErrorr(true)
+    setMassegeError(errorCode)
     console.log("errorCode")
   });
           }
@@ -45,6 +49,7 @@ export default function SingIn() {
           <p className="account">
             <Link to="/Signup">Sign up</Link>
           </p>
+          {errorr&& <p>{massegeError}</p>}
         </form>
       </main>
       <Footer />

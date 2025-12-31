@@ -5,7 +5,9 @@ import { Link } from "react-router";
 import {auth} from "../firebase/Config"
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 export default function SingIn() {
+  let navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
   return (
@@ -30,7 +32,8 @@ export default function SingIn() {
   .then((userCredential) => {
     // Signed in 
     const user = userCredential.user;
-    console.log(user)
+    navigate("/");
+    // console.log(user)
   })
   .catch((error) => {
     const errorCode = error.code;

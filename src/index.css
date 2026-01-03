@@ -134,3 +134,23 @@ form p{
   opacity: 0.85;
 }
 
+/* Basic page */
+.basic-page p{
+padding: 10px;
+font-size: 20px;
+}
+.light .basic-page p{
+  color:#000000
+}
+.delete{
+  background-color: red;
+  padding:7px;
+  font-size: 15px;
+  margin-top: 20px;
+  border-radius: 2px;
+  border-color: red;
+  line-height: 1.5;
+}
+.delete:hover{
+  color: black
+}

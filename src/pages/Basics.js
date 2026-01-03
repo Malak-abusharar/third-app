@@ -22,7 +22,8 @@ export default function Basics() {
         <meta name="description" content="Basic Pges" />
       </Helmet>
       <Header />
-      <Content data="Basic" />
+      {/* <Content data="Basic" /> */}
+      <main><p>wlcome {user.displayName} <span>🧡</span></p></main>
       <Footer />
     </div>
   );

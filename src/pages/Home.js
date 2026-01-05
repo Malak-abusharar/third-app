@@ -6,10 +6,56 @@ import { Link } from "react-router";
 export default function Home() {
     const [user, loading, error] = useAuthState(auth);
     console.log(user)
-    return (
+      if (loading) {
+          return (
+            <div>
+              <Header />
+              <main>
+                <p>loading...</p>
+              </main>
+              <Footer />
+            </div>
+          );
+        }
+        if (error) {
+          return (
+              <div>
+              <Header />
+              <main>
+            <p>Error: {error}</p>
+              </main>
+              <Footer />
+            </div>
+          );
+        }
+          if(!user){
+      return (
     <div>
     <Header/>
-    {user &&   <main className="hero-section">
+     <main className="auth"><p><Link to="/Signin">please enter to Sign in</Link></p></main>
+      <Footer/>
+    </div>
+  );
+  }
+  if(user){
+    if(!user.emailVerified){
+return (
+<div>
+  <Header/>
+    <main>
+      <div>
+          <p>we send you an email to verfiy your account</p>
+          <button className="delete">Send again</button>
+      </div>
+          </main>
+          <Footer />
+</div>
+  )
+    }
+    if(user.emailVerified){  return (
+    <div>
+    <Header/>
+    <main className="hero-section">
         <div className="hero-text">
           <h2>Start your journey with Web Development</h2>
           <p>Learn step-by-step and build real projects.</p>
@@ -22,10 +68,12 @@ export default function Home() {
           alt=""
           className="hero-img"
         />
-      </main>}
-    {!user && <main className="auth"><p><Link to="/Signin">please enter to Sign in</Link></p></main>}
+      </main>
       <Footer/>
     </div>
-  );
+  );}
+    
+  }
+
 }
 

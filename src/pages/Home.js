@@ -3,6 +3,8 @@ import Footer from "../component/Footer"
 import { useAuthState } from 'react-firebase-hooks/auth';
 import {auth} from "../firebase/Config.js"
 import { Link } from "react-router";
+import { sendEmailVerification } from "firebase/auth";
+
 export default function Home() {
     const [user, loading, error] = useAuthState(auth);
     console.log(user)
@@ -45,7 +47,16 @@ return (
     <main>
       <div>
           <p>we send you an email to verfiy your account</p>
-          <button className="delete">Send again</button>
+          <button className="delete"
+          onClick={() => {
+            sendEmailVerification(auth.currentUser)
+  .then(() => {
+    // Email verification sent!
+  console.log("sent again")
+  });
+
+          }
+          }>Send again</button>
       </div>
           </main>
           <Footer />

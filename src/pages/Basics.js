@@ -13,6 +13,11 @@ export default function Basics() {
     if (!user && !loading) {
       navigate("/");
     }
+      if(user){
+          if(!user.emailVerified){
+          navigate("/")
+        }
+      }
   });
   if (loading) {
     return (
@@ -37,7 +42,8 @@ export default function Basics() {
     );
   }
   if (user) {
-    return (
+  if(user.emailVerified){
+      return (
       <div>
         <Helmet>
           <title>Basic Pges</title>
@@ -51,11 +57,11 @@ export default function Basics() {
             </p>
             <p>Email: {user.email}</p>
             <p>
-              Last sign in:{" "}
+              Last sign in:
               <Moment fromNow date={user.metadata.lastSignInTime} />
             </p>
             <p>
-              Account created:{" "}
+              Account created:
               <Moment fromNow date={user.metadata.creationTime} />
             </p>
             <button className="delete">Delete account</button>
@@ -64,5 +70,6 @@ export default function Basics() {
         <Footer />
       </div>
     );
+  }
   }
 }

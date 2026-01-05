@@ -2,7 +2,47 @@ import Header from "../component/Header";
 import Footer from "../component/Footer";
 import Content from "../component/Content";
 import { Helmet } from "react-helmet-async";
+import { useNavigate } from "react-router";
+import { useAuthState } from "react-firebase-hooks/auth";
+import { auth } from "../firebase/Config.js";
+import { useEffect } from "react";
 export default function Frameworks() {
+  const [user, loading, error] = useAuthState(auth);
+  let navigate = useNavigate();  
+    useEffect(() => {
+      if (!user && !loading) {
+        navigate("/");
+      }
+      if(user){
+          if(!user.emailVerified){
+          navigate("/")
+        }
+      }
+    });
+  if (loading) {
+        return (
+        <div>
+          <Header />
+          <main>
+            <p>loading...</p>
+          </main>
+          <Footer />
+        </div>
+      );
+    }
+    if (error) {
+      return (
+          <div>
+          <Header />
+          <main>
+        <p>Error: {error}</p>
+          </main>
+          <Footer />
+        </div>
+      );
+    }
+    if(user){
+      if(user.emailVerified){
   return (
     <div>
       <Helmet>
@@ -13,4 +53,8 @@ export default function Frameworks() {
       <Footer />
     </div>
   );
+      }
+      
+    }
+
 }

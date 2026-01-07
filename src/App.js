@@ -7,11 +7,12 @@ import Signin from "./pages/SingIn.jsx";
 import Signup from "./pages/SignUp";
 import { useContext } from "react";
 import Data from "./context/Data";
+import Error404 from "./pages/Error404.jsx";
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Home />,
-    errorElement: <h1>Not Found</h1>,
+    errorElement: <Error404/>,
   },
   {
     path: "/Basics",
@@ -32,6 +33,10 @@ const router = createBrowserRouter([
   {
     path: "/Signup",
     element: <Signup />,
+  },
+  {
+    path: "*",
+    element: <Error404 />,
   },
 ]);
 function App() {

@@ -6,6 +6,7 @@ import {auth} from "../firebase/Config"
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import "./SignIn.css"
 export default function SingIn() {
   let navigate = useNavigate();
     const [email, setEmail] = useState("");
@@ -62,6 +63,11 @@ case "auth/invalid-email":
             <Link to="/Signup">Sign up</Link>
           </p>
           {errorr&& <p>{massegeError}</p>}
+        </form>
+        <form className="reset-password">
+          <div className="close">X</div>
+          <input required placeholder="email:" type="email"/>
+    <button>Reset password</button>
         </form>
       </main>
       <Footer />

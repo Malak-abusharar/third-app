@@ -1,0 +1,20 @@
+.reset-password{
+  height: 300px;
+  position: fixed;
+  width: 350px;
+  display: flex;
+  justify-content: center;
+}
+.close{
+  color: black;
+  position: absolute;
+  top: 12px;
+  right:15px;
+  font-size: 20px;
+}
+.close:hover{
+  color: red;
+font-size: 30px;
+transform: rotate(180deg);
+transition: 0.3s;
+}

@@ -13,7 +13,9 @@ export default function SingIn() {
     const [password, setPassword] = useState("");
     const [errorr, setErrorr] = useState(false);
     const [massegeError, setMassegeError] = useState("");
-  return (
+    const [resetEmail, setResetEmail] = useState(false);
+    const [showForm, setShowForm] = useState("");
+    return (
     <div>
       <Helmet>
         <title>SignIn</title>
@@ -63,12 +65,27 @@ case "auth/invalid-email":
             <Link to="/Signup">Sign up</Link>
           </p>
           {errorr&& <p>{massegeError}</p>}
+          <p className="reset-pass"
+          onClick={() => {
+            setShowForm("show-reset-password")
+          }
+          }>reset password</p>
         </form>
-        <form className="reset-password">
-          <div className="close">X</div>
+        <form className={`reset-password ${showForm}`}>
+          <div className="close"
+          onClick={() => {
+          setShowForm("")
+          }
+          }
+          >X</div>
           <input required placeholder="email:" type="email"/>
-    <button>Reset password</button>
-        </form>
+    <button onClick={(eo) => {
+      eo.preventDefault()
+      setResetEmail(true)
+    }
+    }>Reset password</button>
+{resetEmail &&     <p className="reset-email">Please check your email to reset password</p>
+}        </form>
       </main>
       <Footer />
     </div>

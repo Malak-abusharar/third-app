@@ -19,6 +19,40 @@ export default function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [userName, setUserName] = useState("");
+  const signUpBTN = (eo) => {
+    eo.preventDefault();
+                createUserWithEmailAndPassword(auth, email, password)
+                  .then((userCredential) => {
+                    // Signed up
+                    const user = userCredential.user;
+                    sendEmailVerification(auth.currentUser).then(() => {
+                      // Email verification sent!
+                      console.log("sent email");
+                    });
+                    updateProfile(auth.currentUser, {
+                      displayName: userName,
+                      photoURL: "https://example.com/jane-q-user/profile.jpg",
+                    })
+                      .then(() => {
+                        // Profile updated!
+                        console.log("update done");
+                      })
+                      .catch((error) => {
+                        // An error occurred
+                        console.log("update fail");
+                      });
+                    navigate("/");
+                    console.log("success");
+                  })
+                  .catch((error) => {
+                    const errorCode = error.code;
+                    const errorMessage = error.message;
+                    console.log("error");
+                    console.log(errorCode);
+                    console.log(errorMessage);
+                  });
+  }
+  
   if (loading) {
     return (
       <div>
@@ -110,37 +144,7 @@ export default function SignUp() {
             />
             <button
               onClick={(eo) => {
-                eo.preventDefault();
-                createUserWithEmailAndPassword(auth, email, password)
-                  .then((userCredential) => {
-                    // Signed up
-                    const user = userCredential.user;
-                    sendEmailVerification(auth.currentUser).then(() => {
-                      // Email verification sent!
-                      console.log("sent email");
-                    });
-                    updateProfile(auth.currentUser, {
-                      displayName: userName,
-                      photoURL: "https://example.com/jane-q-user/profile.jpg",
-                    })
-                      .then(() => {
-                        // Profile updated!
-                        console.log("update done");
-                      })
-                      .catch((error) => {
-                        // An error occurred
-                        console.log("update fail");
-                      });
-                    navigate("/");
-                    console.log("success");
-                  })
-                  .catch((error) => {
-                    const errorCode = error.code;
-                    const errorMessage = error.message;
-                    console.log("error");
-                    console.log(errorCode);
-                    console.log(errorMessage);
-                  });
+                signUpBTN(eo)
               }}
             >
               Sign up

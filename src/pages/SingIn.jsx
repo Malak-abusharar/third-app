@@ -17,24 +17,8 @@ export default function SingIn() {
     const [resetEmail, setResetEmail] = useState(false);
     const [showForm, setShowForm] = useState("");
     const [resetPassword, setResetPassword] = useState("")
-    return (
-    <div>
-      <Helmet>
-        <title>SignIn</title>
-      </Helmet>
-      <Header />
-      <main>
-        <form>
-          <input onChange={(eo) => {
-            setEmail(eo.target.value)
-          }    } 
-          required placeholder="enter emial" type="email" />
-          <input  onChange={(eo) => {
-            setPassword(eo.target.value)
-          }    } 
-          required placeholder="enter password" type="password" />
-          <button onClick={(eo) => {
-            eo.preventDefault()
+  const signInBTN = (eo) => {
+      eo.preventDefault()
             signInWithEmailAndPassword(auth, email, password)
   .then((userCredential) => {
     // Signed in 
@@ -61,6 +45,40 @@ case "auth/invalid-email":
     }
     console.log("errorCode")
   });
+  }
+  const resetPassBTN = (eo) => {
+      eo.preventDefault()
+      setResetEmail(true)
+      sendPasswordResetEmail(auth, email)
+  .then(() => {
+    // Password reset email sent!
+    console.log("Reset Email")
+  })
+  .catch((error) => {
+    const errorCode = error.code;
+    const errorMessage = error.message;
+    console.log(errorMessage)
+  });
+  }
+  
+    return (
+    <div>
+      <Helmet>
+        <title>SignIn</title>
+      </Helmet>
+      <Header />
+      <main>
+        <form>
+          <input onChange={(eo) => {
+            setEmail(eo.target.value)
+          }    } 
+          required placeholder="enter emial" type="email" />
+          <input  onChange={(eo) => {
+            setPassword(eo.target.value)
+          }    } 
+          required placeholder="enter password" type="password" />
+          <button onClick={(eo) => {
+          signInBTN(eo)
           }
           }>Sign in</button>
           <p className="account">
@@ -86,18 +104,7 @@ case "auth/invalid-email":
           }
            required placeholder="email:" type="email"/>
     <button onClick={(eo) => {
-      eo.preventDefault()
-      setResetEmail(true)
-      sendPasswordResetEmail(auth, email)
-  .then(() => {
-    // Password reset email sent!
-    console.log("Reset Email")
-  })
-  .catch((error) => {
-    const errorCode = error.code;
-    const errorMessage = error.message;
-    console.log(errorMessage)
-  });
+    resetPassBTN(eo)
     }
         }>Reset password</button>
 {resetEmail &&     <p className="reset-email">Please check your email to reset password</p>

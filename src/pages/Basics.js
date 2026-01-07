@@ -20,6 +20,16 @@ export default function Basics() {
         }
       }
   });
+  const deleteBTN = () => {
+      deleteUser(user).then(() => {
+  // User deleted.
+  console.log("User deleted.")
+}).catch((error) => {
+  // An error ocurred
+  console.log(error)
+});
+  }
+  
   if (loading) {
     return (
       <div>
@@ -67,13 +77,7 @@ export default function Basics() {
             </p>
             <button className="delete"
             onClick={() => {
-              deleteUser(user).then(() => {
-  // User deleted.
-  console.log("User deleted.")
-}).catch((error) => {
-  // An error ocurred
-  console.log(error)
-});
+            deleteBTN()
             }
             }
             >Delete account</button>

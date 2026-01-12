@@ -5,7 +5,7 @@ import Frame from "./pages/Frameworks";
 import Tips from "./pages/Tips";
 import Signin from "./pages/SingIn.jsx";
 import Signup from "./pages/SignUp";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import Data from "./context/Data";
 import Error404 from "./pages/Error404.jsx";
 const router = createBrowserRouter([
@@ -41,10 +41,14 @@ const router = createBrowserRouter([
 ]);
 function App() {
   const { theme } = useContext(Data);
+  useEffect(() => {
+    document.body.className = theme;
+    document.documentElement.className = theme;
+  }, [theme]);
 
   return (
     <div className={`${theme}`}>
-      <RouterProvider router={router} />;
+      <RouterProvider router={router} />
     </div>
   );
 }
